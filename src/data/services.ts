@@ -1,82 +1,17 @@
-// The 5 service tiers — descriptions kept verbatim from the original site.
-// `price`/`priceNote` drive the visible transparent pricing (the #1 differentiator);
-// `priceValue`/`priceUnit` drive the Service + Offer JSON-LD.
-
-export interface Service {
-  slug: string;
-  name: string;
-  /** Visible price label, e.g. "$400" or "10% of budget" */
-  price: string;
-  priceNote?: string;
-  /** Numeric value for schema.org Offer/priceSpecification */
-  priceValue: number;
-  /** "" for flat, "HUR" (hour) for hourly, or note for percentage/minimum */
-  priceUnit?: 'flat' | 'hour' | 'min';
-  summary: string;
-  description: string;
-  /** When this tier is the right fit — powers the "Which service do I need?" helper */
-  bestFor: string;
-}
-
+// Marisol's price list, in her order and her words. Change a price here and it changes everywhere.
+export interface Service { slug: string; name: string; price: string; priceValue: number; hourly?: boolean; photo: string; alt: string; text?: string; intro?: string; list?: string[]; more?: string }
 export const services: Service[] = [
-  {
-    slug: 'full-wedding-planning',
-    name: 'Full Planner Services',
-    price: '10% of budget',
-    priceNote: 'minimum $4,000',
-    priceValue: 4000,
-    priceUnit: 'min',
-    summary: 'Full access from engagement to your big day — up to one year of planning, online and in person.',
-    description:
-      'As your wedding budget grows, so does the amount of decisions and details necessary to make your day a success. This investment covers both online and in-person collaboration and grants you full access, up to one year, from engagement until the end of your wedding day.',
-    bestFor: 'Couples who want a partner for the whole journey — vendors, budget, and timeline handled start to finish.',
-  },
-  {
-    slug: 'month-of-coordination',
-    name: 'Month of Planner / Coordinator Services',
-    price: '$1,500',
-    priceValue: 1500,
-    priceUnit: 'flat',
-    summary: 'We take the reins the final stretch so you can relax. Rehearsal & ceremony included.',
-    description:
-      'Includes full month access for planning, advising, and finalizing of existing wedding plans while tying up loose ends and ensuring that your wedding day goes smoothly. Rehearsal & Ceremony Included. First planning meeting is included and is recommended 3-6 months before the wedding day.',
-    bestFor: "Couples who've planned it themselves but want a pro to finalize details and run the final weeks.",
-  },
-  {
-    slug: 'day-of-wedding-coordination',
-    name: 'Day of Coordinator Services',
-    price: '$400',
-    priceValue: 400,
-    priceUnit: 'flat',
-    summary: 'You plan it — we run it. Rehearsal led and the ceremony executed flawlessly.',
-    description:
-      'Includes planning and leading your ceremony rehearsal, and ensuring that your ceremony goes off without a hitch on the big day.',
-    bestFor: 'Couples who have everything booked and just need someone to direct the day so they can be present.',
-  },
-  {
-    slug: 'reception-coordination',
-    name: 'Reception Point Person',
-    price: '$250',
-    priceNote: 'add-on · included with Full Planning',
-    priceValue: 250,
-    priceUnit: 'flat',
-    summary: 'Seamless guest transition into the reception, with oversight through your grand exit.',
-    description:
-      'This is included with full planning services. It is an add on to Month of or Day of Services. Includes transition of your guests from ceremony to reception and full access until the bride and groom’s big exit to ensure things go smoothly and you and your guests have a wonderful, carefree time.',
-    bestFor: 'Adding a dedicated hand to keep the reception flowing while you enjoy it.',
-  },
-  {
-    slug: 'wedding-planning-consulting',
-    name: 'Consulting / Extra On-site Services',
-    price: '$30',
-    priceNote: 'per hour',
-    priceValue: 30,
-    priceUnit: 'hour',
-    summary: 'A-la-carte expert advice for DIY couples — online, on the phone, or on-site.',
-    description:
-      'Sometimes, you just want to talk to someone who has been there, done it, seen it, experienced it and learned from it! If you are planning your own wedding, but need a little help, I am happy to help you online or on the phone. This is also an add on to an existing customer needing consultation via extra site visits or planning services outside of the timeframe already booked.',
-    bestFor: 'DIY couples who want a seasoned sounding board by the hour, or existing clients needing extra time.',
-  },
+  { slug: 'month-of', name: 'Month of Planner/Coordinator Services', price: '$1,500', priceValue: 1500, photo: 'table-setting', alt: 'Long reception table being set', more: '/month-of-wedding-coordinator',
+    text: 'This package includes full month access for a Month of Wedding Coordinator, allowing you to plan, advise, and finalize existing wedding plans while tying up loose ends to ensure your wedding day goes smoothly. Our wedding coordination services also encompass both the rehearsal and ceremony as well as reception point person. The first planning meeting, which is recommended 3-6 months before your wedding day, is included to help you with all aspects of wedding planning.' },
+  { slug: 'day-of', name: 'Day of Coordinator Services', price: '$400', priceValue: 400, photo: 'brick-ceremony', alt: 'Couple with their officiant beside a brick wall', more: '/day-of-wedding-coordinator',
+    text: 'As your Day Of Wedding Coordinator, I will plan and lead your ceremony rehearsal, ensuring that your ceremony goes off without a hitch on the big day. With the expertise of a Day of Wedding Coordinator, you can focus on the emotions of the day, while we take care of the logistics of the ceremony to make it all look effortless.' },
+  { slug: 'reception', name: 'Reception Point Person', price: '$250', priceValue: 250, photo: 'ceremony-chairs', alt: 'Ceremony chairs seen from above',
+    text: 'This service is included with our Month of Wedding Coordination and can be added to our Day Of Wedding Coordination services. It features seamless transition of your guests from the ceremony to the reception, communication with vendors, along with full access until the bride and groom’s big exit. This ensures that everything goes smoothly, allowing you and your guests to enjoy a wonderful and carefree time with our attention to timeline and coordination between the caterers, DJ, and venue staff.' },
+  { slug: 'full-service', name: 'Full Service Planning', price: '10% of wedding budget, $4,000 minimum', priceValue: 4000, photo: 'string-light-reception', alt: 'Reception dinner under string lights', more: '/wedding-planner-cost',
+    intro: 'Includes everything under MOC, DOC, & Reception Extension above plus…',
+    list: ['Event planning and consulting from booking until the day of the event up to 12 months.', 'Full access to planner by email, phone, or text. Meetings upon request.', 'Multiple site visits as needed.', 'Assistance in choosing best accommodation options for out of town guests.', 'Assisting with budget preparation, timeline, and checklists.', 'Researching vendors and providing comparative quotes to clients.'] },
+  { slug: 'decorating', name: 'Decorating Assistance', price: '$40 per hour', priceValue: 40, hourly: true, photo: 'floating-candles', alt: 'Floating candles and white roses on a reception table',
+    text: 'Assistance with pre-arranged, clearly labeled and organized decor for rehearsal, ceremony, or reception is available for $40/hour. Additional workers will be secured and paid separately by the client. If decor assistance is acquired, arrival time will be earlier to the previously agreed upon times, and charged only for the time allotted for decorating.' },
+  { slug: 'consulting', name: 'Consulting /Extra On-site Services', price: '$40 per hour', priceValue: 40, hourly: true, photo: 'welcome-entrance', alt: 'White tulle and a welcome sign at a wedding entrance',
+    text: 'Sometimes, you just want to talk to someone who has been there, done it, seen it, experienced it, and learned from it! If you are planning your own wedding and need some assistance, I am here to support you, whether online or on the phone. As a Day Of Wedding Coordinator or Month of Wedding Coordinator, I can provide the wedding coordination you need. This service can also be an add-on for existing customers who require additional consultation through extra site visits or wedding planning services.' },
 ];
-
-export const getService = (slug: string) => services.find((s) => s.slug === slug);

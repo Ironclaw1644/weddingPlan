@@ -1,43 +1,13 @@
-// Central business info (NAP), navigation, and social links.
-// Single source of truth — reused by the layout, header, footer, and JSON-LD.
-
+// Business facts used across the site.
 export const site = {
   name: 'Forrester Fields',
-  // Repositioned brand: planner/coordinator, NOT a venue.
-  legalName: 'Forrester Fields — Wedding & Event Planning',
-  tagline: 'Wedding & Event Planning and Coordination',
+  fullName: 'Forrester Fields Wedding Planning & Coordination',
   email: 'forresterfields25@gmail.com',
   url: 'https://forresterfields.com',
-
-  // Service-area business (Loganville home base; no public street address).
-  baseCity: 'Loganville',
-  state: 'GA',
-  region: 'Georgia',
-  areaServed: [
-    'Loganville, GA',
-    'Walton County, GA',
-    'Monroe, GA',
-    'Snellville, GA',
-    'Grayson, GA',
-    'Conyers, GA',
-    'Covington, GA',
-    'East metro Atlanta, GA',
-  ],
-
-  priceRange: '$$',
-
-  social: {
-    facebook: 'https://www.facebook.com/527402967124747',
-    instagram: 'https://www.instagram.com/forresterfields/',
-  },
-  instagramHandle: 'forresterfields',
+  place: 'Loganville, GA',
+  facebook: 'https://www.facebook.com/527402967124747',
+  instagram: 'https://www.instagram.com/forresterfields/',
 } as const;
-
-// Primary navigation (Phase 1). Location pages are linked from the footer/areas-served block.
-export const nav: { label: string; href: string }[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Contact', href: '/contact' },
-];
+export const vision = 'At Forrester Fields, we believe that every wedding should be a unique and unforgettable event. As a dedicated Day Of Wedding Coordinator and Month of Wedding Coordinator, we have the experience to navigate the unpredictability of weather and unforeseen circumstances to ensure a beautiful day regardless of the challenges. We welcome new ideas for ceremonies, receptions, and details that align with our clients’ needs and personality. Through various in-person meetings, online communication, and multiple site visits to your venue, our wedding coordination services will help turn your vision into reality. Let’s set up a time to chat and see if we are a fit for your wedding planning needs.';
+export const crumbs = (name: string, path: string) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://forresterfields.com/' }, { '@type': 'ListItem', position: 2, name, item: 'https://forresterfields.com' + path }] });
+export const faqSchema = (items: { q: string; a: string }[]) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });

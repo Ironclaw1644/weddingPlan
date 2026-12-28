@@ -1,0 +1,70 @@
+---
+// Swipeable slideshow with thumbnails, like the one on her current site.
+import { Image } from 'astro:assets';
+import { photo, type Photo } from '../data/photos';
+interface Props { slides: Photo[]; label: string }
+const { slides, label } = Astro.props;
+---
+<div class="show" role="region" aria-label={label}>
+  <div class="stage">
+    <ul class="track" tabindex="0" aria-label={`${label} photos`}>
+      {slides.map((s, i) => <li class:list={{ on: i === 0 }}><Image src={photo(s.name)} alt={s.alt} height={1100} widths={[360, 640, 960]} sizes="(max-width:700px) 82vw, 560px" quality={72} loading="lazy" /></li>)}
+    </ul>
+    <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="arrow next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="thumbs">
+    {slides.map((s, i) => <button type="button" aria-label={`Show photo ${i + 1}: ${s.alt}`} aria-current={i === 0 ? 'true' : undefined}><Image src={photo(s.name)} alt="" width={112} height={112} fit="cover" quality={60} loading="lazy" /></button>)}
+  </div>
+</div>
+<style>
+  .stage { position:relative; }
+  .track { display:flex; gap:6px; list-style:none; margin:0; padding:0 max(9vw, calc(50% - 280px)); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; height:clamp(380px,62vw,620px); }
+  .track::-webkit-scrollbar { display:none; }
+  li { flex:none; height:100%; scroll-snap-align:center; opacity:.28; transition:opacity .45s; }
+  li.on { opacity:1; }
+  li :global(img) { height:100%; width:auto; max-width:min(82vw,860px); object-fit:cover; }
+  .arrow { position:absolute; top:50%; translate:0 -50%; width:48px; height:48px; border:0; background:#fff; color:var(--ink); font:400 1.9rem/1 var(--serif); padding:0 0 .25rem; cursor:pointer; }
+  .prev { left:0; } .next { right:0; }
+  .arrow:hover { background:var(--ink); color:#fff; }
+  .thumbs { display:flex; gap:8px; overflow-x:auto; padding:12px 0 4px; scrollbar-width:thin; }
+  .thumbs button { flex:none; padding:0; border:0; background:none; cursor:pointer; opacity:.7; outline-offset:-2px; }
+  .thumbs button[aria-current] { opacity:1; box-shadow:0 3px 0 var(--sage); }
+  .thumbs :global(img) { width:56px; height:56px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.show').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const row = el.querySelector<HTMLElement>('.thumbs')!;
+    const thumbs = [...row.children] as HTMLElement[];
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let at = 0;
+    const mid = (s: HTMLElement) => s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2;
+    const mark = (i: number) => {
+      if (i === at) return;
+      slides[at].classList.remove('on'); thumbs[at].removeAttribute('aria-current');
+      at = i;
+      slides[at].classList.add('on'); thumbs[at].setAttribute('aria-current', 'true');
+      row.scrollTo({ left: thumbs[at].offsetLeft - row.offsetLeft - row.clientWidth / 2 + 28, behavior: calm ? 'auto' : 'smooth' });
+    };
+    const go = (i: number) => track.scrollTo({ left: mid(slides[(i + slides.length) % slides.length]), behavior: calm ? 'auto' : 'smooth' });
+    let tick = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => {
+      let best = 0, d = Infinity;
+      slides.forEach((s, i) => { const x = Math.abs(mid(s) - track.scrollLeft); if (x < d) { d = x; best = i; } });
+      mark(best);
+    }); }, { passive: true });
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); } });
+    el.querySelector('.prev')!.addEventListener('click', () => go(at - 1));
+    el.querySelector('.next')!.addEventListener('click', () => go(at + 1));
+    // Open on the second photo so there is one on each side, like her current slideshow.
+    // Photos load late and change the widths, so keep it centered until someone touches it.
+    let touched = false;
+    const start = () => { if (!touched) track.scrollTo({ left: mid(slides[1]), behavior: 'instant' }); };
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((n) => el.addEventListener(n, () => { touched = true; }, { passive: true }));
+    slides.forEach((s) => s.querySelector('img')!.addEventListener('load', start));
+    addEventListener('resize', start); start();
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  });
+</script>

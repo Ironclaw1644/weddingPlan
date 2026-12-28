@@ -1,31 +1,8 @@
-# Forrester Fields — website
+# Wedding planner website
 
-Marketing site for **Forrester Fields**, an owner-led wedding & event **planning and coordination** service in Loganville, GA (serving Walton County & the east-metro Atlanta area). Rebuilt off GoDaddy as a fast, SEO-optimized [Astro](https://astro.build) site, hosted on Vercel.
+Astro site on Vercel. The look and words match the owner's current site. Keep it that way unless the owner asks.
 
-> Repositioned: Forrester Fields is a **planner/coordinator — not a venue**. Copy, titles, and schema reflect planner intent throughout.
-
-## Develop
-
-```bash
-npm install
-npm run dev      # local dev at http://localhost:4321
-npm run build    # production build → dist/
-npm run preview  # serve the built site
-```
-
-## Structure
-
-- `src/pages/` — routes (home, about, services, portfolio, contact, Loganville location page)
-- `src/components/` — Header, Footer, Hero/CTA, ServiceCard, ContactForm, Faq
-- `src/data/` — `site.ts` (business info/NAP), `services.ts` (tiers + pricing), `locations.ts`, `faqs.ts`
-- `src/styles/global.css` — design tokens (sage-gold `#a5a05d`, Lusitana + Lato)
-- `src/assets/` — photography (optimized at build); `public/` — og-image, favicon, robots.txt
-
-## Contact form
-
-The form posts to [Web3Forms](https://web3forms.com) and emails `forresterfields25@gmail.com`.
-Set `PUBLIC_WEB3FORMS_ACCESS_KEY` (see `.env.example`) locally and in Vercel. Until set, the form shows a friendly "email me instead" message.
-
-## Going live & growth
-
-See **[LAUNCH.md](./LAUNCH.md)** for the DNS cutover, GitHub↔Vercel auto-deploy, Google Business Profile setup, and the Phase 2 SEO roadmap.
+- Prices and services: `src/data/services.ts`. Photos: `src/data/photos.ts`. Reviews: `src/data/testimonials.ts` (real ones only).
+- Contact form: `api/contact.js`. Needs `RESEND_API_KEY` in Vercel; without it the form asks people to email instead.
+- The domain has Google Workspace email. Copy the MX and TXT records into Vercel DNS before changing nameservers.
+- `npm run build` makes `dist/`.

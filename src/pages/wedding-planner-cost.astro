@@ -1,0 +1,14 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { costFaqs } from '../data/faqs';
+import { services } from '../data/services';
+---
+<Guide path="/wedding-planner-cost" crumb="Wedding planner cost" title="How Much Does a Wedding Planner Cost? Real Prices, GA" description="What a wedding planner costs at Forrester Fields in Loganville, GA: $400 day of, $1,500 month of, and full planning at 10% of budget with a $4,000 minimum."
+  h1="How much does a wedding planner cost?" lead="At Forrester Fields, day of coordination is $400, month of coordination is $1,500, and full service planning is 10% of your wedding budget with a $4,000 minimum." pic="string-light-reception" alt="Reception dinner under string lights" faqs={costFaqs}>
+  <h2>Every price in one place</h2>
+  <table class="prices"><tbody>{services.map((s) => <tr><th scope="row">{s.name}</th><td>{s.price}</td></tr>)}</tbody></table>
+  <h2>What changes the price</h2>
+  <p>How early you want help matters most. Day of coordination starts with your ceremony rehearsal. Month of adds a full month of access. Full service runs from booking until the day of the event, up to 12 months, and includes vendor research, comparative quotes, budget preparation, checklists, and site visits.</p>
+  <h2>Keeping the budget in check</h2>
+  <p>If you are planning the wedding yourself, you can book <a href="/#consulting">consulting by the hour</a> or start with <a href="/day-of-wedding-coordinator">day of coordination</a> and add the reception for $250.</p>
+</Guide>
