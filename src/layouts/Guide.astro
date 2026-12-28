@@ -12,7 +12,7 @@ const { title, description, h1, lead, pic, alt, path, crumb, faqs } = Astro.prop
 <BaseLayout title={title} description={description} schemas={[crumbs(crumb, path), faqSchema(faqs)]}>
   <article>
     <header class="prose wrap top"><h1>{h1}</h1><p class="lead">{lead}</p></header>
-    <div class="wrap"><Image src={photo(pic)} alt={alt} class="wide" widths={[480, 900, 1400]} sizes="(max-width:1180px) 92vw, 1100px" loading="eager" /></div>
+    <div class="wrap"><Image src={photo(pic)} alt={alt} class="wide" data-in="photo" widths={[480, 900, 1400]} sizes="(max-width:1180px) 92vw, 1100px" loading="eager" /></div>
     <div class="prose wrap body"><slot /><h2>Common questions</h2><Faq items={faqs} /><p class="go"><a class="btn" href="/#contact">Let’s Chat!</a></p></div>
   </article>
 </BaseLayout>

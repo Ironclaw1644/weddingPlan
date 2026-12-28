@@ -1,5 +1,5 @@
 /* Marisol's look: white, soft grey bands, black text, sage accent. Lusitana for reading, Lato capitals for section titles. */
-:root { --ink:#171717; --muted:#4d4a47; --line:#dcdcdc; --band:#e4e3e0; --paper:#fff; --sage:#6f7a35; --serif:'Lusitana',Georgia,serif; --sans:'Lato',Arial,sans-serif; --gut:clamp(1.25rem,4vw,2.5rem); }
+:root { --ease:cubic-bezier(.22,.8,.3,1); --ink:#171717; --muted:#4d4a47; --line:#dcdcdc; --band:#e4e3e0; --paper:#fff; --sage:#6f7a35; --serif:'Lusitana',Georgia,serif; --sans:'Lato',Arial,sans-serif; --gut:clamp(1.25rem,4vw,2.5rem); }
 *,*::before,*::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.7 var(--serif); -webkit-font-smoothing:antialiased; }
@@ -10,13 +10,17 @@ p { margin:0 0 1.1em; }
 .wrap { width:100%; max-width:1180px; margin-inline:auto; padding-inline:var(--gut); }
 .sec { padding-block:clamp(3rem,6vw,5rem); }
 .band { background:var(--band); }
-.title { font:400 clamp(1.15rem,2vw,1.4rem)/1.3 var(--sans); letter-spacing:.04em; text-transform:uppercase; padding-bottom:.9rem; border-bottom:1px solid var(--line); margin-bottom:2rem; }
-.band .title { border-color:#171717; }
+.title { font:400 clamp(1.15rem,2vw,1.4rem)/1.3 var(--sans); letter-spacing:.04em; text-transform:uppercase; padding-bottom:.9rem; margin-bottom:2rem; position:relative; }
+.title::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--line); transform-origin:0 50%; }
+.title.center::after { transform-origin:50% 50%; }
+.band .title::after { background:#171717; }
 .title--sage { font-family:var(--serif); text-transform:none; letter-spacing:0; color:var(--sage); font-size:clamp(1.35rem,2.4vw,1.7rem); }
 .sub { font-size:clamp(1.4rem,2.6vw,1.85rem); }
 .center { text-align:center; }
-.btn { display:inline-block; font:700 1rem/1 var(--serif); letter-spacing:.03em; padding:1.05rem 1.8rem; background:var(--ink); color:#fff; border:0; text-decoration:none; cursor:pointer; transition:background-color .2s; }
-.btn:hover { background:var(--sage); }
+.btn { display:inline-block; font:700 1rem/1 var(--serif); letter-spacing:.03em; padding:1.05rem 1.8rem; background:var(--ink); color:#fff; border:0; text-decoration:none; cursor:pointer; background-image:linear-gradient(var(--sage),var(--sage)); background-repeat:no-repeat; background-size:0 100%; transition:background-size .45s var(--ease),transform .2s var(--ease); }
+.btn:hover,.btn:focus-visible { background-size:100% 100%; }
+.btn:active { transform:scale(.97); }
+.btn:disabled { opacity:.6; cursor:wait; }
 .skip { position:absolute; left:-9999px; }
 .skip:focus { left:1rem; top:1rem; z-index:99; background:#fff; padding:.6rem 1rem; }
 :focus-visible { outline:2px solid var(--sage); outline-offset:3px; }
@@ -30,4 +34,18 @@ p { margin:0 0 1.1em; }
 .prices { width:100%; border-collapse:collapse; margin:1.2rem 0; }
 .prices th,.prices td { text-align:left; padding:.85rem .5rem .85rem 0; border-bottom:1px solid var(--line); vertical-align:top; font-weight:400; }
 .prices td:last-child { text-align:right; padding-right:0; font-weight:700; }
-@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+/* ---- small movements ----
+   Nothing is hidden unless the script in BaseLayout adds .wait, and it only does that below the first screen. */
+@view-transition { navigation:auto; }
+.logo { view-transition-name:logo; }
+[data-in] { transition:opacity .8s var(--ease),transform .8s var(--ease),clip-path .9s var(--ease); transition-delay:calc(var(--n,0)*90ms); }
+[data-in].wait { opacity:0; transform:translateY(22px); }
+[data-in=photo].wait { opacity:.01; transform:none; clip-path:inset(0 0 100% 0); }
+[data-in=round].wait { transform:scale(.9); }
+.title::after { transition:transform 1.1s var(--ease); }
+.title.wait { opacity:1; transform:none; }
+.title.wait::after { transform:scaleX(0); }
+main a:not(.btn):not(:has(img,svg)), .foot a { text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat; transition:background-size .4s var(--ease),color .2s; }
+main a:not(.btn):not(:has(img,svg)):hover, .foot a:hover { color:var(--sage); animation:redraw .6s var(--ease); }
+@keyframes redraw { from { background-size:0 1px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } [data-in].wait { opacity:1; transform:none; clip-path:none; } @view-transition { navigation:none; } }

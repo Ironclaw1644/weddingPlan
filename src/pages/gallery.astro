@@ -12,7 +12,7 @@ const items = await Promise.all(galleryPhotos.map(async (p) => ({ ...p, src: pho
     <a class="btn" href="/#contact">Drop us a line</a>
   </section>
   <ul class="grid">
-    {items.map((p, i) => <li><a href={p.big} data-i={i}><Image src={p.src} alt={p.alt} width={720} height={720} fit="cover" widths={[360, 720]} sizes="(max-width:700px) 50vw, 25vw" quality={72} loading={i < 4 ? 'eager' : 'lazy'} /></a></li>)}
+    {items.map((p, i) => <li data-in style={`--n:${i % 4}`}><a href={p.big} data-i={i}><Image src={p.src} alt={p.alt} width={720} height={720} fit="cover" widths={[360, 720]} sizes="(max-width:700px) 50vw, 25vw" quality={72} loading={i < 4 ? 'eager' : 'lazy'} /></a></li>)}
   </ul>
   <p class="center more"><a href={site.instagram} rel="noopener">Follow me on Instagram</a></p>
   <dialog aria-label="Photo"><img alt="" /><button type="button" class="x" aria-label="Close">×</button><button type="button" class="p" aria-label="Previous photo">‹</button><button type="button" class="n" aria-label="Next photo">›</button></dialog>
@@ -26,7 +26,9 @@ const items = await Promise.all(galleryPhotos.map(async (p) => ({ ...p, src: pho
   .more { padding-block:2.5rem 1rem; }
   dialog { border:0; padding:0; background:none; max-width:none; max-height:none; width:100vw; height:100dvh; }
   dialog[open] { display:grid; place-items:center; } dialog::backdrop { background:rgb(15 13 10/.93); }
-  dialog img { max-width:94vw; max-height:90dvh; }
+  dialog img { max-width:94vw; max-height:90dvh; } dialog img.in { animation:open .45s var(--ease); }
+  @keyframes open { from { opacity:0; transform:scale(.96); } }
+  dialog button { transition:background-color .25s,color .25s; } dialog button:hover { background:var(--sage); color:#fff; }
   dialog button { position:fixed; width:48px; height:48px; border:0; background:#fff; color:#171717; font:400 1.8rem/1 var(--serif); cursor:pointer; }
   .x { top:12px; right:12px; } .p { left:12px; bottom:12px; } .n { right:12px; bottom:12px; }
   @media (max-width:700px) { .grid { grid-template-columns:1fr 1fr; } .intro { padding-top:7rem; } }
@@ -34,6 +36,7 @@ const items = await Promise.all(galleryPhotos.map(async (p) => ({ ...p, src: pho
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.grid a')], d = document.querySelector('dialog')!, img = d.querySelector('img')!;
   let at = 0;
+  img.addEventListener('load', () => { img.classList.remove('in'); void img.offsetWidth; img.classList.add('in'); });
   const show = (i: number) => { at = (i + links.length) % links.length; img.src = links[at].href; img.alt = links[at].querySelector('img')!.alt; };
   links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); d.showModal(); }));
   d.querySelector('.x')!.addEventListener('click', () => d.close());

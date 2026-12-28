@@ -5,7 +5,7 @@ import { photo, type Photo } from '../data/photos';
 interface Props { slides: Photo[]; label: string }
 const { slides, label } = Astro.props;
 ---
-<div class="show" role="region" aria-label={label}>
+<div class="show" data-in role="region" aria-label={label}>
   <div class="stage">
     <ul class="track" tabindex="0" aria-label={`${label} photos`}>
       {slides.map((s, i) => <li class:list={{ on: i === 0 }}><Image src={photo(s.name)} alt={s.alt} height={1100} widths={[360, 640, 960]} sizes="(max-width:700px) 82vw, 560px" quality={72} loading="lazy" /></li>)}
@@ -22,14 +22,15 @@ const { slides, label } = Astro.props;
   .stage { position:relative; }
   .track { display:flex; gap:6px; list-style:none; margin:0; padding:0 max(9vw, calc(50% - 280px)); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; height:clamp(380px,62vw,620px); }
   .track::-webkit-scrollbar { display:none; }
-  li { flex:none; height:100%; scroll-snap-align:center; opacity:.28; transition:opacity .45s; }
-  li.on { opacity:1; }
+  li { flex:none; height:100%; scroll-snap-align:center; opacity:.28; transform:scale(.965); transition:opacity .5s,transform .6s var(--ease); }
+  li.on { opacity:1; transform:none; }
   li :global(img) { height:100%; width:auto; max-width:min(82vw,860px); object-fit:cover; }
-  .arrow { position:absolute; top:50%; translate:0 -50%; width:48px; height:48px; border:0; background:#fff; color:var(--ink); font:400 1.9rem/1 var(--serif); padding:0 0 .25rem; cursor:pointer; }
+  .arrow { position:absolute; top:50%; translate:0 -50%; width:48px; height:48px; border:0; background:#fff; color:var(--ink); font:400 1.9rem/1 var(--serif); padding:0 0 .25rem; cursor:pointer; transition:background-color .25s,color .25s,transform .25s var(--ease); }
   .prev { left:0; } .next { right:0; }
-  .arrow:hover { background:var(--ink); color:#fff; }
+  .arrow:hover { background:var(--ink); color:#fff; } .prev:hover { transform:translateX(-3px); } .next:hover { transform:translateX(3px); } .arrow:active { transform:scale(.92); }
   .thumbs { display:flex; gap:8px; overflow-x:auto; padding:12px 0 4px; scrollbar-width:thin; }
-  .thumbs button { flex:none; padding:0; border:0; background:none; cursor:pointer; opacity:.7; outline-offset:-2px; }
+  .thumbs button { flex:none; padding:0; border:0; background:none; cursor:pointer; opacity:.7; outline-offset:-2px; box-shadow:0 0 0 var(--sage); transition:opacity .3s,box-shadow .3s,transform .3s var(--ease); }
+  .thumbs button:hover { opacity:1; transform:translateY(-2px); }
   .thumbs button[aria-current] { opacity:1; box-shadow:0 3px 0 var(--sage); }
   .thumbs :global(img) { width:56px; height:56px; }
 </style>

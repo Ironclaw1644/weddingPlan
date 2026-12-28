@@ -8,5 +8,9 @@ const { items } = Astro.props;
   details { border-bottom:1px solid var(--line); }
   summary { cursor:pointer; padding:1rem 0; }
   h3 { display:inline; font-size:1.12rem; }
+  details { interpolate-size:allow-keywords; }
+  details::details-content { block-size:0; overflow:clip; transition:block-size .4s var(--ease),content-visibility .4s allow-discrete; }
+  details[open]::details-content { block-size:auto; }
+  summary { transition:color .25s; } summary:hover { color:var(--sage); }
   p { padding-left:1.1rem; color:var(--muted); }
 </style>
