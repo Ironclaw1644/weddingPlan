@@ -18,7 +18,7 @@ const { slides, label } = Astro.props;
   </div>
 </div>
 <style>
-  .show { content-visibility:auto; contain-intrinsic-size:auto 700px; } /* photos wait until you scroll near */
+  .show { content-visibility:auto; contain-intrinsic-height:calc(clamp(380px,62vw,620px) + 72px); } /* photos wait until you scroll near */
   .stage { position:relative; }
   .track { display:flex; gap:6px; list-style:none; margin:0; padding:0 max(9vw, calc(50% - 280px)); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; height:clamp(380px,62vw,620px); }
   .track::-webkit-scrollbar { display:none; }
