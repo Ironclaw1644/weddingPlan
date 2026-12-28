@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Slideshow from '../components/Slideshow.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -9,7 +9,6 @@ import { photo, momentsSlides, daySlides } from '../data/photos';
 import { site, vision } from '../data/site';
 import hero from '../assets/hero-lakeside-ceremony.jpg';
 
-const drape = await getImage({ src: photo('draped-window'), width: 1400, quality: 60 });
 const offers = {
   '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Wedding Planner Services', provider: { '@id': `${site.url}/#business` },
   itemListElement: services.map((s) => ({ '@type': 'Offer', name: s.name, description: s.text ?? s.list!.join(' '), priceSpecification: { '@type': s.hourly ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'USD', ...(s.slug === 'full-service' ? { minPrice: s.priceValue } : { price: s.priceValue }), ...(s.hourly ? { unitCode: 'HUR' } : {}) } })),
@@ -17,7 +16,7 @@ const offers = {
 ---
 <BaseLayout title="Wedding Planner & Day Of Coordinator in Loganville, GA" description="Forrester Fields is a wedding planner and coordinator in Loganville, GA. Day of coordination is $400, month of is $1,500. See photos, prices, and get in touch." schemas={[offers]}>
   <section class="hero">
-    <Image src={hero} alt="Lakeside wedding ceremony in the fall with guests seated on the lawn" class="hero-img" widths={[480, 724]} sizes="100vw" quality={80} loading="eager" fetchpriority="high" />
+    <Image src={hero} alt="Lakeside wedding ceremony in the fall with guests seated on the lawn" class="hero-img" widths={[480, 724]} sizes="100vw" quality={66} loading="eager" fetchpriority="high" />
     <div class="hero-text">
       <h1>Event Planning Services for Unforgettable Events</h1>
       <p>Creating unforgettable memories for your perfect wedding or special event with the expertise of a Day Of Wedding Coordinator or Month of Wedding Coordinator, while keeping the budget in check. Our wedding coordination services ensure seamless wedding planning to make your vision a reality.</p>
@@ -49,7 +48,8 @@ const offers = {
     <a class="btn" href="#contact">Let’s Chat!</a>
   </div></section>
 
-  <section class="please" style={`background-image:linear-gradient(rgb(20 16 10/.5),rgb(20 16 10/.5)),url(${drape.src})`}>
+  <section class="please">
+    <Image src={photo('draped-window')} alt="" class="drape" widths={[480, 900, 1365]} sizes="100vw" quality={60} loading="lazy" />
     <div class="wrap">
       <h2>Aiming to Please!</h2>
       <p class="rec"><strong>100% recommend</strong> on Facebook, based on the opinion of 7 people</p>
@@ -119,8 +119,9 @@ const offers = {
   .show-sec { padding-block:1.5rem 2.5rem; }
   .show-sec > :global(.show .thumbs) { justify-content:safe center; }
   .chat { max-width:800px; }
-  .please { background-size:cover; background-position:center; color:#fff; text-align:center; padding-block:clamp(3rem,6vw,5rem); }
+  .please { position:relative; isolation:isolate; background:#2a241b; color:#fff; text-align:center; padding-block:clamp(3rem,6vw,5rem); }
   .please h2 { font:400 clamp(1.7rem,3.6vw,2.4rem)/1.2 var(--sans); text-transform:uppercase; letter-spacing:.04em; margin-bottom:1rem; }
+  .drape { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; opacity:.55; }
   .rec { margin:0; font-size:1.1rem; }
   .reviews { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,3vw,2.5rem); margin-block:2.2rem; align-items:stretch; }
   figure { margin:0; background:#fff; color:var(--ink); padding:2rem 1.5rem; display:flex; flex-direction:column; justify-content:space-between; }
