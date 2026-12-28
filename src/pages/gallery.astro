@@ -15,7 +15,7 @@ const items = await Promise.all(galleryPhotos.map(async (p) => ({ ...p, src: pho
     {items.map((p, i) => <li data-in style={`--n:${i % 4}`}><a href={p.big} data-i={i}><Image src={p.src} alt={p.alt} width={720} height={720} fit="cover" widths={[360, 720]} sizes="(max-width:700px) 50vw, 25vw" quality={72} loading={i < 4 ? 'eager' : 'lazy'} /></a></li>)}
   </ul>
   <p class="center more"><a href={site.instagram} rel="noopener">Follow me on Instagram</a></p>
-  <dialog aria-label="Photo"><img alt="" /><button type="button" class="x" aria-label="Close">×</button><button type="button" class="p" aria-label="Previous photo">‹</button><button type="button" class="n" aria-label="Next photo">›</button></dialog>
+  <dialog id="viewer" aria-label="Photo"><img alt="" /><button type="button" class="x" aria-label="Close">×</button><button type="button" class="p" aria-label="Previous photo">‹</button><button type="button" class="n" aria-label="Next photo">›</button></dialog>
 </BaseLayout>
 <style>
   .intro { padding-block:9rem 3rem; max-width:820px; }
@@ -34,7 +34,7 @@ const items = await Promise.all(galleryPhotos.map(async (p) => ({ ...p, src: pho
   @media (max-width:700px) { .grid { grid-template-columns:1fr 1fr; } .intro { padding-top:7rem; } }
 </style>
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.grid a')], d = document.querySelector('dialog')!, img = d.querySelector('img')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.grid a')], d = document.querySelector<HTMLDialogElement>('#viewer')!, img = d.querySelector('img')!;
   let at = 0;
   img.addEventListener('load', () => { img.classList.remove('in'); void img.offsetWidth; img.classList.add('in'); });
   const show = (i: number) => { at = (i + links.length) % links.length; img.src = links[at].href; img.alt = links[at].querySelector('img')!.alt; };
